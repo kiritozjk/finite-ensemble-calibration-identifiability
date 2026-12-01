@@ -1,0 +1,3 @@
+# Prior-art and contribution boundary
+
+Richardson (2001), DOI 10.1002/qj.49712757715; Weigel et al. (2007), DOI 10.1175/MWR3428.1; finite ensemble size affects issued reliability and scores. Dvoretzky-Wald-Wolfowitz (1950), DOI 10.1073/pnas.36.4.256, classical purification gives unrestricted endpoint; Tian, Kong and Valiant (2017), arXiv:1709.02707, finite binomial mixing recovery. Teicher binomial mixture identifiability limits are established; here fixed mixing, latent outcome curve and explicit slope-constrained error bounds are the candidate contribution. Kolstad, Barimalala and Parker (2025), DOI 10.1007/s00382-025-07920-4, motivates 11 members, not uniform mixing or independence. Bounded prior art only.

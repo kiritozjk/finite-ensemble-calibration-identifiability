@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the versioned research note and reproducibility package."
+title: "Partial identification of latent event-probability calibration from finite ensemble counts"
+type: software
+version: "0.1"
+authors:
+  - given-names: Jingkun
+    family-names: Zhang
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+repository-code: "https://github.com/kiritozjk/finite-ensemble-calibration-identifiability"
+abstract: "For fixed atomless latent probability law and finite binomial ensemble count with conditionally independent binary verification, the calibrated-baseline archive can hide any squared latent calibration error between zero and E[P(1-P)], a classical purification application. For uniform [0,b] mixing and monotone slope-restricted curves, explicit Legendre and trigonometric bounds give worst hidden RMS order b/M. At M=11,b=0.1 the improved constructive lower and upper bounds are 0.1721326 and 0.3268602 percentage points. Includes variable mixing and dependent-count scope results. Mathematical identification, not empirical forecast skill or peer-reviewed work."

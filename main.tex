@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\hypersetup{hidelinks}
+\title{Partial identification of latent event-probability calibration from finite ensemble counts}
+\author{Jingkun Zhang\\Independent Researcher\\ORCID: 0009-0002-5055-2527}
+\date{Research note, version 0.1 --- December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose a forecast archive stores a binomial ensemble event count of fixed size and one binary verification. We show that even its population joint law need not identify latent calibration. For a known atomless latent probability law the entire squared-calibration-error interval compatible with a calibrated model is \([0,\mathbb E P(1-P)]\), a purification consequence. For uniform latent probabilities on \([0,b]\) and monotone calibration curves with derivative in \([0,2]\), a Legendre energy estimate and an explicit trigonometric construction yield worst hidden RMS error of order \(b/M\). We improve the constructive lower constant and establish an extension to dependent counts with unbiased conditional mean. For eleven independent members and \(b=0.1\), the unconstrained RMS bound is 21.60 percentage points, and the slope-restricted worst RMS lies between 0.172 and 0.327 percentage points. No empirical estimate is claimed.
+\end{abstract}
+\section{Information structure}
+Finite ensemble effects on issued probability reliability and Brier scores are established \cite{richardson,weigel}. This note asks a different population identification question. Let \(P\in[0,1]\) have law \(F\), \(M\ge1\), and assume
+\[
+K\mid P=p\sim\mathrm{Bin}(M,p),\quad Y\mid P=p\sim\mathrm{Bern}(r(p)),\quad K\perp Y\mid P.
+\]
+Here \(0\le r\le1\) is measurable; \(r(p)=p\) almost everywhere defines latent calibration. Write \(R=\mathbb E(r(P)-P)^2\). The stored pair \((K,Y)\) has a population joint law, not a finite empirical estimate. Issued \(K/M\) calibration is directly observable from the joint law and differs from latent calibration. Even the calibrated baseline has \(\Pr(Y=1\mid K)=\mathbb E[P\mid K]\), not generally \(K/M\).
+\section{Sharp unrestricted error interval}
+\begin{theorem}\label{thm:pur}
+For fixed atomless \(F\), the squared errors of all curves producing exactly the calibrated baseline joint law form \([0,\mathbb E P(1-P)]\) for every finite \(M\ge1\).
+\end{theorem}
+\begin{proof}
+At fixed \(F\) the count marginal is fixed. Equality of the joint law is equivalent to
+\[
+\int {M\choose k}p^k(1-p)^{M-k}(r(p)-p)\,dF(p)=0,
+\quad k=0,\ldots,M.
+\]
+The Bernstein basis spans degree at most \(M\), so \(\mathbb E r=\mathbb EP\) and \(\mathbb E[Pr]=\mathbb E[P^2]\). Then \(R=\mathbb E[r^2]-\mathbb E[P^2]\le\mathbb EP(1-P)\). To attain equality define the atomless vector measure \(\nu(A)=\int_A(1,p,\ldots,p^M)dF(p)\). Its range is compact convex (Lyapunov's theorem, equivalently the purification theorem \cite{dww}). The layer-cake vector \(\int p(1,p,\ldots,p^M)dF=\int_0^1\nu(\{p>t\})dt\) lies in that range. Thus some measurable set \(A\) gives exactly that vector. Set \(r_*=\mathbf1_A\); then \(r_*^2=r_*\) and the upper endpoint holds. Convex interpolation \(r_t=(1-t)p+tr_*\) preserves the joint law and gives \(R=t^2\mathbb EP(1-P)\), attaining all intermediate values.
+\end{proof}
+The endpoint is a short application of classical purification, not a new purification theorem. Atomlessness matters: for fixed finite support with at most \(M+1\) distinct points, the Vandermonde matrix has full column rank and all pointwise differences must vanish. With at least \(M+2\) positive-mass strictly interior support points, a small nullspace perturbation on those points gives nonidentifiability. The following smooth class rules out the extreme indicator construction and gives a different quantitative bound.
+\section{Monotone slope-restricted curves}
+Assume \(F=\mathrm{Uniform}[0,b]\), \(0<b\le1\), and \(r\) absolutely continuous with \(0\le r'\le2\) almost everywhere. Let \(R_M^*\) be the supremum over compatible curves.
+\begin{theorem}\label{thm:smooth}
+\[
+\frac{b^2}{15(M+4)^2}\le R_M^*\le\frac{b^2}{6(M+1)(M+2)}.
+\]
+In particular the worst RMS error has order \(b/M\).
+\end{theorem}
+\begin{proof}[Upper bound]
+Put \(x=p/b\), \(f(x)=(r(bx)-bx)/b\). Then \(|f'|\le1\) and \(f\) is orthogonal in \(L^2[0,1]\) to degree-at-most-\(M\) polynomials. Let \(e_j\) be the orthonormal shifted Legendre polynomials. They satisfy \(-[we_j']'=j(j+1)e_j\) for \(w=x(1-x)\). Their derivatives, divided by \(\sqrt{j(j+1)}\) for \(j\ge1\), are orthonormal in weighted \(L^2(w\,dx)\) by integration by parts. The same integration by parts with Lipschitz \(f\) gives \(\int wf'e_j'=j(j+1)\langle f,e_j\rangle\); the boundary term vanishes. Bessel's inequality and polynomial completeness in \(L^2\) yield
+\[
+(M+1)(M+2)\int_0^1 f^2\le\int_0^1 w(f')^2\le\tfrac16.
+\]
+Multiply by \(b^2\). This argument does not require termwise differentiation of the Legendre series.
+\end{proof}
+\begin{proof}[Lower bound]
+Let \(x=(1+\cos\theta)/2\), \(N=M+4\), and
+\[
+f(x)=a\sin^2\theta\sin(N\theta),\qquad a=\frac1{2N}.
+\]
+The endpoints are zero. Differentiation in the interior and Cauchy--Schwarz give
+\begin{align*}
+|f'|&=2a|2\cos\theta\sin N\theta+N\sin\theta\cos N\theta|\\
+&\le 2a\sqrt{4\cos^2\theta+N^2\sin^2\theta}\le2aN=1.
+\end{align*}
+By continuity this defines a Lipschitz function, and \(r(p)=p+bf(p/b)\) is nondecreasing with derivative in \([0,2]\) and endpoints 0 and \(b\); hence it is a valid probability curve. For every polynomial of degree at most \(M\), the substitution converts its inner product with \(f\) to a constant times the integral of \(\sin^3\theta\sin N\theta\) against a cosine polynomial of degree at most \(M\). Product-to-sum formulas show that the first factor contains only frequencies \(N\pm1,N\pm3\), all above \(M\), so it is orthogonal. Its exact error is
+\[
+R=\frac{b^2a^2}{4}\left[\frac{16}{15}+\frac{240}{(4N^2-1)(4N^2-9)(4N^2-25)}\right].
+\]
+Indeed \(R=b^2a^2\int_0^\pi\sin^5\theta(1-\cos 2N\theta)d\theta/4\); expanding the fifth power into sine frequencies 1,3,5 and integrating gives the expression. The second term is positive. Our Cauchy--Schwarz estimate improves the initial handoff's amplitude \(1/[2(N+2)]\) to \(1/(2N)\).
+\end{proof}
+\begin{figure}[ht]\centering\includegraphics[width=.85\linewidth]{figure.pdf}\caption{Constructive and analytic upper bounds for the worst hidden RMS error at \(b=0.1\), in probability percentage points. The exact optimal constant is not determined.}\end{figure}
+\section{Eleven members and extensions}
+For \(M=11,b=0.1\), unrestricted RMS is \(\sqrt{b/2-b^2/3}=0.21602469\), or 21.60 percentage points. The improved exact constructed error is \(778759/262831078125\), giving 0.1721326 percentage points; the upper bound is 0.3268602. Independent rational integration using Chebyshev polynomials of the second kind checks all twelve zero moments and the exact squared error. These are synthetic constants, not estimates from the dry-spell study of Kolstad et al. \cite{kolstad}.
+\paragraph{Unknown mixing law.} For \(M\ge2\), an alternative mixing distribution matching the full calibrated-baseline archive must match its first two moments, by binomial factorial moments of \(K\). It must also match \(\mathbb E r\) and \(\mathbb E Pr\) by the joint moments of \(Y\) and \(YK/M\). Thus the same numerical unrestricted upper bound holds even when the alternative mixing law differs. It is attained at the original atomless law. This extension does not apply as stated to \(M=1\), where the second moment of \(P\) is not identified from counts.
+\paragraph{Dependent ensemble members.} More generally suppose the known conditional probabilities \(w_k(p)=\Pr(K=k\mid P=p)\) satisfy \(\mathbb E[K/M\mid P]=P\) and the conditional independence of \(K,Y\) remains. Identical observed laws amount to orthogonality to the finite span of \(w_k\). That span contains 1 and \(p\); the upper bound and purification proof of Theorem~\ref{thm:pur} apply unchanged with vector measure using \(w_k\). The smooth shrinking rate is not guaranteed: if all members are conditionally identical, \(K\in\{0,M\}\) with probabilities \(1-p,p\), giving only degree-one constraints regardless of \(M\). If conditional independence of the outcome fails, even this argument is not justified.
+\paragraph{Testable constraints.} Writing \((K)_j\) for falling factorials, the calibrated independent-member model implies for \(0\le j<M\)
+\[
+\mathbb E\left[Y\frac{(K)_j}{(M)_j}\right]=\mathbb E\left[\frac{(K)_{j+1}}{(M)_{j+1}}\right].
+\]
+This follows by conditional expectation and can refute the joint assumptions without estimating \(F\). Passing all finite constraints does not establish latent calibration.
+\section{Scope of contribution}
+Finite-binomial mixing recovery and moment limitations are classical \cite{tian}; reliability of issued probabilities and sample-size effects are well studied \cite{richardson,weigel}. The contribution proposed here is the error image in this specific latent calibration model and the explicit smooth bounds, not the general moment limitation or standard calibration theory. A meaningful application uses independent samples from a reproducible precipitation generator, a prespecified event, and held-out start dates. Compare ensembles of 5, 11, and 25 members against a separate large ensemble with quantified Monte Carlo uncertainty. Correlated members, temporal dependence of start dates and empirical sample error must be modeled separately. No forecast experiment was executed.
+\section*{Attribution and status}
+The accountable human author is Jingkun Zhang. Astra supplied the initial construction and arguments; ChatGPT (OpenAI) independently rederived the mathematics, checked the computations, and prepared the strengthened results and manuscript. These AI tools are research collaborators, not scholarly authors. This is an internally checked mathematical research note, not an externally refereed paper or a certification of worldwide priority. The novelty screen is bounded. No empirical data were used. Original scholarly material is released under CC BY 4.0 and original code under MIT, only to the extent of rights held.
+
+\begin{thebibliography}{9}
+\bibitem{richardson} D. S. Richardson, Measures of skill and value of ensemble prediction systems, their interrelationship and the effect of ensemble size (2001), \href{https://doi.org/10.1002/qj.49712757715}{doi:10.1002/qj.49712757715}.
+\bibitem{weigel} Generalization of the discrete Brier and ranked probability skill scores for weighted multimodel ensemble forecasts (2007), \href{https://doi.org/10.1175/MWR3428.1}{doi:10.1175/MWR3428.1}.
+\bibitem{dww} A. Dvoretzky, A. Wald and J. Wolfowitz, Elimination of randomization in certain problems of statistics and of the theory of games, PNAS 36, 256--260 (1950), \href{https://doi.org/10.1073/pnas.36.4.256}{doi:10.1073/pnas.36.4.256}.
+\bibitem{tian} K. Tian, W. Kong and G. Valiant, Learning populations of parameters, NeurIPS (2017), \href{https://arxiv.org/abs/1709.02707}{arXiv:1709.02707}.
+\bibitem{kolstad} E. W. Kolstad, R. Barimalala and D. J. Parker, Skilful subseasonal forecasts of dry spells: a case study for Malawi, Clim. Dyn. 63, 425 (2025), \href{https://doi.org/10.1007/s00382-025-07920-4}{doi:10.1007/s00382-025-07920-4}, Secs. 2.1, 2.4.
+\end{thebibliography}
+\end{document}
