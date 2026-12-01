@@ -1,6 +1,6 @@
 # Frozen v0.1 artifact registry
 
-Exact local manuscript, archive and code verified before upload. The ZIP includes the full LaTeX source, figure, manifest, checks and metadata. Internally reviewed, not peer reviewed. Tagged release and DOI pending.
+Exact local manuscript, archive and code verified before upload. The ZIP includes the full LaTeX source, figure, manifest, checks and metadata. Internally reviewed, not peer reviewed. Released 2026-12-01T03:43:02Z. Version DOI 10.5281/zenodo.24705526; concept DOI 10.5281/zenodo.24705525.
 
 - main.pdf: 81483 bytes; SHA256 b962f44b06a825822f6c199d5ff1a8407dc23f982e736aad7404c23d422f95eb
 - B06_result_v0.1.zip: 100979 bytes; SHA256 a9c78e8d9de6e7bf7a37e7bfe7da499090ba27f2df4061784aec1373eb3f5d54
@@ -16,3 +16,10 @@ Exact local manuscript, archive and code verified before upload. The ZIP include
 - CITATION.cff: 1145 bytes; SHA256 b87e51db3fbaa1fcef1eda7ab5075e10573df0a02567e7b755d1a37ebc783783
 - .zenodo.json: 1755 bytes; SHA256 b19551e40d3078189e73cace5323ff22b0d132e21e1250155b17fd628e063003
 - PRIOR_ART.md: 719 bytes; SHA256 0e1043dfba8f378323647cc3d9988793b89add18ced53d768a22c03deee8cb21
+
+## Archived release audit
+
+- Tag: e128b08863eddc2647da36f0c98576694a6485be
+- Outer ZIP: 204968 bytes; MD5 246c9d60f0a308aeb9a68cef1ad9f79e; SHA256 af6c1aad534b9e0d2c6dc8ddf1ba3beb93f0d94fa998727241ff87dd5879021a
+- CRC and 15/15 tagged file blob hashes PASS.
+- Public metadata, author, affiliation, ORCID, license, AI disclosure and tag link checked. Post-release metadata updates do not change v0.1.
